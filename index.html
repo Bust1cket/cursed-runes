@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#070708">
+  <meta name="description" content="A private ritual. Carve your words into stone and watch them sink beneath the water.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cursed Runes">
+  <meta property="og:description" content="A private ritual. Carve your words into stone and watch them sink beneath the water.">
+  <link rel="preload" href="assets/tear.webp" as="image">
+  <title>Cursed Runes</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/eye.webp" as="image">
+  <link rel="preload" href="assets/gorge.webp" as="image" media="(orientation:landscape)">
+  <link rel="preload" href="assets/gorge-tall.webp" as="image" media="(orientation:portrait)">
+  <link rel="preload" href="assets/roman.woff" as="font" type="font/woff" crossorigin>
+  <script type="module" crossorigin src="assets/index-B29_X-wd.js"></script>
+  <link rel="stylesheet" crossorigin href="assets/index-C9DyaTDW.css">
+</head>
+<body>
+  <main id="world" data-phase="watch">
+    <video id="landscape" aria-hidden="true" tabindex="-1" muted loop playsinline disablepictureinpicture preload="none"></video>
+    <div id="sky" aria-hidden="true"></div>
+    <div id="gloom" aria-hidden="true" hidden></div>
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div id="wave" aria-hidden="true" hidden><canvas></canvas><canvas></canvas></div>
+    <div id="watcher">
+      <div id="seal" aria-hidden="true">
+        <canvas id="engraving"></canvas>
+        <canvas id="alphabet"></canvas>
+        <canvas id="compass"></canvas>
+      </div>
+      <button id="eye" aria-label="Touch the eye" type="button">
+        <img src="assets/eye.webp" id="eyePrint" fetchpriority="high" alt="" draggable="false">
+        <canvas id="gaze" width="1240" height="496" aria-hidden="true"></canvas>
+      </button>
+      <div id="heat" aria-hidden="true"></div>
+    </div>
+    <h1 id="brand" aria-label="Cursed Runes">Cursed Runes</h1>
+    <button id="begin" class="incantation" type="button" tabindex="-1" aria-hidden="true"><span>Touch the eye</span></button>
+    <div class="footnote" id="headphones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 16v-4a9 9 0 0 1 18 0v4M3 15c0-1.6 1-2.5 2.4-2.5h1.3v8H5.4A2.4 2.4 0 0 1 3 18zm18 0c0-1.6-1-2.5-2.4-2.5h-1.3v8h1.3A2.4 2.4 0 0 0 21 18z"/>
+      </svg>
+      <span>Headphones recommended</span>
+    </div>
+    <div id="lake" aria-hidden="true"><canvas id="water"></canvas></div>
+    <div id="sigil" aria-hidden="true" hidden><canvas id="sigilRim"></canvas><canvas id="sigilStar"></canvas></div>
+    <button id="crow" type="button" aria-label="Catch the crow" hidden><canvas width="380" height="610" aria-hidden="true"></canvas></button>
+    <div id="altar" hidden>
+      <section id="tablet" aria-labelledby="inscribe" inert>
+        <img id="rock" src="assets/slate.webp" draggable="false" alt="">
+        <img id="veins" draggable="false" alt="" aria-hidden="true" hidden>
+        <canvas id="relief" aria-hidden="true" hidden></canvas>
+        <canvas id="film" aria-hidden="true" hidden></canvas>
+        <canvas id="inlay" aria-hidden="true" hidden></canvas>
+        <div id="script">
+          <h2 id="inscribe"><label for="recipient">Who shall we curse?</label></h2>
+          <input type="text" id="recipient" placeholder="Name" maxlength="80" spellcheck="false" autocorrect="off" autocomplete="off" enterkeyhint="next" autocapitalize="words">
+          <div class="rule" aria-hidden="true"><i></i></div>
+          <textarea id="words" maxlength="2000" aria-label="Write your curse here…" placeholder="Write your curse here…" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="sentences" rows="3"></textarea>
+          <output id="count" for="words" aria-live="off" hidden></output>
+          <button type="button" id="curse" aria-disabled="true">
+            <svg class="hexagram" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+              <g class="rim"><circle cx="20" cy="20" r="18.6"/><circle cx="20" cy="20" r="15.4" stroke-width=".7"/><path d="M20 1.4v3.2M38.6 20h-3.2M20 38.6v-3.2M1.4 20h3.2M33.15 6.85l-2.26 2.26M33.15 33.15l-2.26-2.26M6.85 33.15l2.26-2.26M6.85 6.85l2.26 2.26" stroke-width="1"/></g>
+              <g class="star"><path d="M20 4.9 33.08 27.55H6.92ZM20 35.1 6.92 12.45H33.08Z" stroke-width="1.5" stroke-linejoin="miter"/><circle cx="20" cy="20" r="1.7" fill="currentColor" stroke="none"/></g>
+            </svg>
+            <span>Cast the curse</span>
+          </button>
+        </div>
+      </section>
+    </div>
+    <canvas id="adder" aria-hidden="true" hidden></canvas>
+    <button id="replay" type="button" hidden>
+      <svg viewBox="0 0 32 32" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+        <path d="M5 10A12 12 0 1 1 4.3 20M5.5 4.5L5 10l5.5-.5"/>
+        <path d="M7.8 16q8.2-8.6 16.4 0Q16 24.7 7.8 16Z"/><circle cx="16" cy="16" r="2" fill="#db5944" stroke="none"/>
+      </svg><span>Return to the eye</span>
+    </button>
+    <button id="relic" type="button" aria-label="Touch the skull" hidden><canvas aria-hidden="true"></canvas></button>
+    <canvas id="spirit" aria-hidden="true" hidden></canvas>
+    <button id="enhance" type="button" aria-label="Enhance curse" aria-pressed="false" hidden><span class="lure" aria-hidden="true">Enhance curse</span><canvas aria-hidden="true"></canvas></button>
+    <section id="verdict" aria-labelledby="done" hidden inert>
+      <h2 id="done" aria-label="Cursed"><span class="sr">Cursed</span><svg class="word-en" style="width:4.6em" viewBox="-12 -960 4600 1200" aria-hidden="true" focusable="false"><g transform="scale(1 -1)"><path pathLength="1" transform="translate(0 0)" d="M411 636Q453 636 485.5 632.0Q518 628 546.0 619.5Q574 611 603 596Q610 592 611.5 589.5Q613 587 614 574L626 455Q626 453 621.0 451.5Q616 450 614 454Q591 537 540.5 579.0Q490 621 408 621Q323 621 259.5 584.0Q196 547 160.5 479.0Q125 411 125 319Q125 253 147.5 195.5Q170 138 210.0 94.5Q250 51 301.5 27.0Q353 3 411 3Q494 3 545.0 43.5Q596 84 622 165Q623 168 628.5 167.0Q634 166 634 164L624 54Q623 42 621.0 39.0Q619 36 613 32Q561 6 515.0 -3.5Q469 -13 411 -13Q305 -13 223.5 28.5Q142 70 95.5 144.5Q49 219 49 317Q49 389 76.0 447.5Q103 506 152.0 548.0Q201 590 267.0 613.0Q333 636 411 636Z"/><path pathLength="1" transform="translate(846 0)" d="M572 515Q572 564 550.5 588.5Q529 613 485 613Q482 613 482.0 619.0Q482 625 485 625Q508 625 532.0 623.5Q556 622 585 622Q608 622 632.0 623.5Q656 625 676 625Q678 625 678.0 619.0Q678 613 676 613Q636 613 616.0 588.5Q596 564 596 515V231Q596 154 566.5 99.5Q537 45 484.0 16.0Q431 -13 360 -13Q286 -13 230.5 16.0Q175 45 144.5 98.5Q114 152 114 224V544Q114 573 108.0 587.5Q102 602 83.5 607.5Q65 613 29 613Q27 613 27.0 619.0Q27 625 29 625Q53 625 82.5 623.5Q112 622 146 622Q181 622 211.0 623.5Q241 625 263 625Q266 625 266.0 619.0Q266 613 263 613Q227 613 209.0 607.0Q191 601 185.0 586.0Q179 571 179 542V259Q179 140 232.5 78.5Q286 17 382 17Q472 17 522.0 73.5Q572 130 572 230Z"/><path pathLength="1" transform="translate(1704 0)" d="M554 0Q537 0 499.5 38.5Q462 77 408.5 149.5Q355 222 289 321L345 338Q430 217 489.5 145.5Q549 74 594.5 43.0Q640 12 682 12Q685 12 685.0 6.0Q685 0 682 0Q632 0 600.5 0.0Q569 0 554 0ZM302 628Q382 628 424.5 591.5Q467 555 467 496Q467 442 435.5 398.5Q404 355 352.5 330.0Q301 305 240 305Q230 305 217.5 306.0Q205 307 195 308V81Q195 52 200.5 37.0Q206 22 224.5 17.0Q243 12 280 12Q283 12 283.0 6.0Q283 0 280 0Q256 0 226.5 1.0Q197 2 162 2Q129 2 98.5 1.0Q68 0 43 0Q41 0 41.0 6.0Q41 12 43 12Q80 12 98.5 17.0Q117 22 124.0 37.0Q131 52 131 81V544Q131 573 124.5 587.5Q118 602 100.0 607.5Q82 613 45 613Q42 613 42.0 619.0Q42 625 45 625Q69 625 99.0 623.5Q129 622 162 622Q193 622 233.5 625.0Q274 628 302 628ZM399 467Q399 522 382.5 554.0Q366 586 336.0 599.5Q306 613 264 613Q227 613 211.0 600.0Q195 587 195 542V332Q209 330 225.0 329.0Q241 328 254 328Q335 328 367.0 363.5Q399 399 399 467Z"/><path pathLength="1" transform="translate(2537 0)" d="M145 508Q145 467 165.5 437.5Q186 408 218.0 386.0Q250 364 286 342Q323 321 357.5 297.0Q392 273 414.5 240.0Q437 207 437 159Q437 111 413.0 72.5Q389 34 343.5 11.0Q298 -12 231 -12Q207 -12 183.5 -8.5Q160 -5 136.5 3.0Q113 11 90 23Q85 26 83.5 30.5Q82 35 81 42L68 178Q67 183 72.5 183.5Q78 184 79 180Q86 150 99.0 119.0Q112 88 133.0 62.0Q154 36 184.0 20.0Q214 4 254 4Q283 4 310.5 15.0Q338 26 355.5 51.0Q373 76 373 119Q373 168 351.5 200.5Q330 233 297.0 257.0Q264 281 227 302Q192 324 159.5 347.0Q127 370 106.5 401.5Q86 433 86 480Q86 533 113.0 567.5Q140 602 183.0 619.0Q226 636 272 636Q300 636 330.0 630.5Q360 625 389 612Q397 609 400.5 604.5Q404 600 404 595L411 481Q411 477 406.0 476.5Q401 476 399 480Q397 500 388.0 524.5Q379 549 362.0 571.0Q345 593 319.0 607.0Q293 621 256 621Q217 621 192.5 604.5Q168 588 156.5 562.5Q145 537 145 508Z"/><path pathLength="1" transform="translate(3188 0)" d="M462 0H43Q41 0 41.0 6.0Q41 12 43 12Q80 12 98.0 17.0Q116 22 122.5 37.0Q129 52 129 81V544Q129 573 122.5 587.5Q116 602 98.0 607.5Q80 613 43 613Q41 613 41.0 619.0Q41 625 43 625H445Q454 625 454 616L456 493Q456 490 450.5 489.5Q445 489 445 492Q442 546 412.5 575.0Q383 604 336 604H275Q241 604 223.5 599.0Q206 594 199.5 580.0Q193 566 193 539V85Q193 59 199.5 45.0Q206 31 222.5 26.0Q239 21 272 21H352Q400 21 432.5 55.5Q465 90 475 149Q475 152 481.0 151.0Q487 150 487 147Q483 121 480.5 84.0Q478 47 478 15Q478 0 462 0ZM406 233Q406 277 384.5 296.0Q363 315 313 315H163V336H316Q364 336 384.5 352.5Q405 369 405 406Q405 408 411.0 408.0Q417 408 417 406Q417 376 416.5 359.5Q416 343 416 325Q416 302 417.0 280.0Q418 258 418 233Q418 231 412.0 231.0Q406 231 406 233Z"/><path pathLength="1" transform="translate(3885 0)" d="M303 -4Q274 -4 231.5 -1.0Q189 2 153 2Q120 2 89.5 1.0Q59 0 35 0Q33 0 33.0 6.0Q33 12 35 12Q71 12 90.0 17.0Q109 22 115.0 37.0Q121 52 121 81V544Q121 573 115.0 587.5Q109 602 90.5 607.5Q72 613 36 613Q34 613 34.0 619.0Q34 625 36 625Q60 625 90.0 623.5Q120 622 153 622Q186 622 224.0 624.5Q262 627 289 627Q395 627 474.5 587.0Q554 547 598.0 478.0Q642 409 642 323Q642 248 615.5 187.5Q589 127 541.5 84.5Q494 42 432.5 19.0Q371 -4 303 -4ZM293 11Q373 11 434.0 44.5Q495 78 530.5 143.0Q566 208 566 301Q566 388 533.0 458.5Q500 529 440.5 570.5Q381 612 298 612Q238 612 212.0 600.0Q186 588 186 542V92Q186 50 206.5 30.5Q227 11 293 11Z"/></g></svg><svg class="word-hu" style="width:7.089em" viewBox="-12 -960 7089 1200" aria-hidden="true" focusable="false"><g transform="scale(1 -1)"><path pathLength="1" transform="translate(0 0)" d="M462 0H43Q41 0 41.0 6.0Q41 12 43 12Q80 12 98.0 17.0Q116 22 122.5 37.0Q129 52 129 81V544Q129 573 122.5 587.5Q116 602 98.0 607.5Q80 613 43 613Q41 613 41.0 619.0Q41 625 43 625H445Q454 625 454 616L456 493Q456 490 450.5 489.5Q445 489 445 492Q442 546 412.5 575.0Q383 604 336 604H275Q241 604 223.5 599.0Q206 594 199.5 580.0Q193 566 193 539V85Q193 59 199.5 45.0Q206 31 222.5 26.0Q239 21 272 21H352Q400 21 432.5 55.5Q465 90 475 149Q475 152 481.0 151.0Q487 150 487 147Q483 121 480.5 84.0Q478 47 478 15Q478 0 462 0ZM406 233Q406 277 384.5 296.0Q363 315 313 315H163V336H316Q364 336 384.5 352.5Q405 369 405 406Q405 408 411.0 408.0Q417 408 417 406Q417 376 416.5 359.5Q416 343 416 325Q416 302 417.0 280.0Q418 258 418 233Q418 231 412.0 231.0Q406 231 406 233Z"/><path pathLength="1" transform="translate(697 0)" d="M185 543V85Q185 58 191.0 44.0Q197 30 214.5 25.5Q232 21 265 21H374Q432 21 466.0 57.5Q500 94 510 153Q510 156 515.5 155.5Q521 155 521 152Q518 125 515.0 86.5Q512 48 512 15Q512 0 497 0H35Q33 0 33.0 6.0Q33 12 35 12Q71 12 89.5 17.0Q108 22 114.0 37.0Q120 52 120 81V544Q120 573 114.0 587.5Q108 602 89.5 607.5Q71 613 35 613Q33 613 33.0 619.0Q33 625 35 625Q59 625 89.0 623.5Q119 622 152 622Q187 622 217.0 623.5Q247 625 270 625Q273 625 273.0 619.0Q273 613 270 613Q234 613 215.5 607.5Q197 602 191.0 587.0Q185 572 185 543Z"/><path pathLength="1" transform="translate(1390 0)" d="M194 275 204 295H469L476 275ZM699 12Q703 12 703.0 6.0Q703 0 699 0Q670 0 640.0 2.0Q610 4 582 4Q551 4 528.0 2.0Q505 0 477 0Q473 0 473.0 6.0Q473 12 477 12Q530 12 543.0 27.5Q556 43 536 86L314 555L339 586L145 127Q120 66 142.0 39.0Q164 12 229 12Q234 12 234.0 6.0Q234 0 229 0Q199 0 174.0 2.0Q149 4 111 4Q75 4 53.5 2.0Q32 0 1 0Q-3 0 -3.0 6.0Q-3 12 1 12Q28 12 48.0 22.5Q68 33 85.5 59.5Q103 86 124 136L335 634Q337 637 342.0 637.0Q347 637 348 634L584 137Q607 88 625.0 60.5Q643 33 660.5 22.5Q678 12 699 12ZM244 678Q240 677 238.0 682.5Q236 688 239 689Q286 713 324.5 737.0Q363 761 402 783Q405 786 418.0 782.5Q431 779 444.5 773.0Q458 767 465.0 762.0Q472 757 466 756Q399 739 347.0 720.0Q295 701 244 678Z"/><path pathLength="1" transform="translate(2252 0)" d="M188 607Q126 607 94.5 575.0Q63 543 49 466Q49 464 43.5 464.0Q38 464 38 466Q40 479 42.0 502.5Q44 526 46.5 553.0Q49 580 50.5 605.5Q52 631 52 647Q52 652 57.5 652.0Q63 652 63 647Q63 637 73.0 632.5Q83 628 95.5 626.5Q108 625 117 625Q203 622 318 622Q389 622 430.5 623.5Q472 625 511 625Q545 625 563.5 629.5Q582 634 587 650Q588 654 593.0 654.0Q598 654 598 650Q597 635 595.0 609.0Q593 583 592.0 555.0Q591 527 590.0 503.0Q589 479 589 466Q589 464 583.0 464.0Q577 464 577 466Q574 544 545.0 575.5Q516 607 449 607Q407 607 386.0 603.0Q365 599 358.5 585.5Q352 572 352 542V81Q352 52 359.0 37.0Q366 22 386.5 17.0Q407 12 449 12Q452 12 452.0 6.0Q452 0 449 0Q423 0 390.0 1.0Q357 2 318 2Q281 2 248.0 1.0Q215 0 188 0Q186 0 186.0 6.0Q186 12 188 12Q229 12 250.5 17.0Q272 22 279.0 37.0Q286 52 286 81V544Q286 574 279.0 587.5Q272 601 251.0 604.0Q230 607 188 607Z"/><path pathLength="1" transform="translate(3046 0)" d="M121 81V544Q121 573 115.0 587.5Q109 602 90.5 607.5Q72 613 36 613Q34 613 34.0 619.0Q34 625 36 625Q60 625 90.0 623.5Q120 622 153 622Q189 622 218.5 623.5Q248 625 271 625Q274 625 274.0 619.0Q274 613 271 613Q235 613 217.0 607.0Q199 601 192.5 586.0Q186 571 186 542V81Q186 52 192.0 37.0Q198 22 216.5 17.0Q235 12 271 12Q274 12 274.0 6.0Q274 0 271 0Q247 0 218.0 1.0Q189 2 153 2Q120 2 89.5 1.0Q59 0 35 0Q33 0 33.0 6.0Q33 12 35 12Q71 12 90.0 17.0Q109 22 115.0 37.0Q121 52 121 81ZM372 145 213 345 263 385 409 199Q454 140 485.5 104.0Q517 68 538.0 48.5Q559 29 575.5 21.5Q592 14 607.0 13.0Q622 12 641 12Q644 12 644.0 6.0Q644 0 641 0Q596 0 569.0 0.0Q542 0 529 0Q520 0 514.5 -0.5Q509 -1 503 -1Q489 -1 480.5 4.0Q472 9 461.0 24.0Q450 39 429.5 68.0Q409 97 372 145ZM142 287 400 544Q437 582 431.5 597.5Q426 613 374 613Q372 613 372.0 619.0Q372 625 374 625Q399 625 424.0 623.5Q449 622 490 622Q529 622 552.0 623.5Q575 625 596 625Q599 625 599.0 619.0Q599 613 596 613Q560 613 513.0 596.5Q466 580 423 538L167 287Z"/><path pathLength="1" transform="translate(3856 0)" d="M366 -12Q294 -12 235.5 13.5Q177 39 135.5 84.0Q94 129 71.5 187.5Q49 246 49 312Q49 393 80.5 454.0Q112 515 164.0 555.5Q216 596 278.0 616.0Q340 636 401 636Q475 636 533.5 609.5Q592 583 633.0 538.0Q674 493 695.5 436.0Q717 379 717 319Q717 249 689.0 189.0Q661 129 612.5 84.0Q564 39 500.5 13.5Q437 -12 366 -12ZM401 9Q469 9 523.0 41.5Q577 74 609.0 137.0Q641 200 641 291Q641 385 606.5 457.5Q572 530 508.5 571.5Q445 613 359 613Q248 613 186.5 541.5Q125 470 125 347Q125 276 144.5 214.5Q164 153 201.0 106.5Q238 60 289.0 34.5Q340 9 401 9Z"/><path pathLength="1" transform="translate(4782 0)" d="M55 13 450 600Q454 605 453.0 606.5Q452 608 445 608Q348 608 284.0 606.5Q220 605 181.5 600.0Q143 595 121.5 582.5Q100 570 88.0 550.0Q76 530 64 497Q63 494 57.0 495.5Q51 497 52 499L92 655Q93 657 99.0 656.0Q105 655 104 653Q101 635 112.0 630.0Q123 625 161 625Q221 625 308.0 625.0Q395 625 526 625Q531 625 533.0 620.5Q535 616 533 612L143 27Q139 22 140.0 20.5Q141 19 148 19Q231 19 296.5 19.0Q362 19 403 19Q448 19 478.0 31.0Q508 43 526.0 69.0Q544 95 551 135Q552 137 557.0 137.0Q562 137 562 135L548 8Q548 5 546.0 1.5Q544 -2 539 -2Q465 -1 382.5 -0.5Q300 0 217.5 0.0Q135 0 61 0Q57 0 54.5 4.5Q52 9 55 13Z"/><path pathLength="1" transform="translate(5537 0)" d="M669 625Q672 625 672.0 619.0Q672 613 669 613Q637 613 611.5 596.0Q586 579 568 534L355 1Q354 -3 344.5 -3.0Q335 -3 333 1L84 542Q67 580 48.5 596.5Q30 613 -1 613Q-4 613 -4.0 619.0Q-4 625 -1 625Q13 625 26.0 624.0Q39 623 53.0 622.5Q67 622 82 622Q112 622 135.0 622.5Q158 623 176.0 624.0Q194 625 209 625Q212 625 212.0 619.0Q212 613 209 613Q170 613 154.5 598.0Q139 583 156 546L372 73L341 27L545 540Q560 577 545.0 595.0Q530 613 475 613Q472 613 472.0 619.0Q472 625 475 625Q500 625 522.0 623.5Q544 622 580 622Q609 622 626.5 623.5Q644 625 669 625Z"/><path pathLength="1" transform="translate(6363 0)" d="M194 275 204 295H469L476 275ZM699 12Q703 12 703.0 6.0Q703 0 699 0Q670 0 640.0 2.0Q610 4 582 4Q551 4 528.0 2.0Q505 0 477 0Q473 0 473.0 6.0Q473 12 477 12Q530 12 543.0 27.5Q556 43 536 86L314 555L339 586L145 127Q120 66 142.0 39.0Q164 12 229 12Q234 12 234.0 6.0Q234 0 229 0Q199 0 174.0 2.0Q149 4 111 4Q75 4 53.5 2.0Q32 0 1 0Q-3 0 -3.0 6.0Q-3 12 1 12Q28 12 48.0 22.5Q68 33 85.5 59.5Q103 86 124 136L335 634Q337 637 342.0 637.0Q347 637 348 634L584 137Q607 88 625.0 60.5Q643 33 660.5 22.5Q678 12 699 12Z"/></g></svg></h2>
+      <button id="again" class="incantation" type="button"><span>Cast another</span></button>
+    </section>
+    <canvas id="tear" aria-hidden="true" hidden></canvas>
+    <canvas id="fragments" aria-hidden="true" hidden></canvas>
+    <canvas id="effects" aria-hidden="true"></canvas>
+    <canvas id="stormsky" aria-hidden="true" hidden></canvas>
+    <div id="flash" aria-hidden="true"></div>
+    <nav aria-label="Controls" id="controls">
+      <div class="utilities">
+        <button id="audio" aria-label="Sound" aria-pressed="true" title="Mute sound" type="button">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Sound</span>
+        </button>
+        <div class="separator" aria-hidden="true"></div>
+        <button id="screen" aria-label="Full screen" title="Full screen" type="button">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+            <path class="expand" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path class="shrink" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <button id="language" type="button" aria-label="Switch to Hungarian" title="Magyar">
+      <svg viewBox="0 0 56 40" width="52" height="38" aria-hidden="true" fill="none">
+        <defs>
+          <linearGradient id="tarnish" x2="0.84" y2="1">
+            <stop stop-color="#f8dcb0"/><stop offset=".37" stop-color="#947954"/><stop offset=".66" stop-color="#e4d4b8"/><stop offset="1" stop-color="#72563b"/>
+          </linearGradient>
+          <linearGradient id="molten" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#c4170f"/><stop offset=".42" stop-color="#ff4a24"/><stop offset=".78" stop-color="#ffb27e"/><stop offset="1" stop-color="#fff0dc"/>
+          </linearGradient>
+          <linearGradient id="cloth">
+            <stop stop-color="#100400" stop-opacity=".43"/><stop offset=".2" stop-color="#ffe8be" stop-opacity=".1"/><stop offset=".5" stop-color="#130400" stop-opacity=".28"/><stop offset=".78" stop-color="#ffebce" stop-opacity=".1"/><stop offset="1" stop-color="#1c0903" stop-opacity=".35"/>
+          </linearGradient>
+          <clipPath id="window"><path d="M12 10h32l3 3v14l-3 3H12l-3-3V13Z"/></clipPath>
+        </defs>
+        <g clip-path="url(#window)">
+          <g class="to-hu">
+            <path fill="#cb3732" d="M9 10h38v7H9z"/><path fill="#f3e7d3" d="M9 17h38v6.5H9z"/><path fill="#427957" d="M9 23.5h38V30H9z"/>
+          </g>
+          <g class="to-en">
+            <path fill="#253b68" d="M9 10h38v20H9z"/>
+            <path d="M9 10l38 20M9 30l38-20M9 20h38M28 10v20" stroke="#f3e7d3" stroke-width="4"/>
+            <path d="M9 10l38 20M9 30l38-20" stroke="#ba352f" stroke-width="1.5"/>
+            <path d="M9 20h38M28 10v20" stroke="#f3e7d3" stroke-width="6.8"/>
+            <path d="M9 20h38M28 10v20" stroke="#b3332c" stroke-width="4"/>
+          </g>
+          <path fill="url(#cloth)" d="M9 10h38v20H9z"/>
+        </g>
+        <path stroke="url(#tarnish)" d="M12 9h32l4 4v14l-4 4H12l-4-4V13Z M14 6.5h10l4-4 4 4h10M14 33.5h10l4 4 4-4h10"/>
+        <path fill="url(#tarnish)" d="M1 20l4-4 2 4-2 4zM55 20l-4-4-2 4 2 4zM26 7l2-2 2 2h-4zm0 26 2 2 2-2z"/>
+      </svg>
+    </button>
+    <span class="sr" id="status" role="status" aria-live="polite"></span>
+    <noscript>Enable JavaScript to begin the ritual.</noscript>
+  </main>
+</body>
+</html>
